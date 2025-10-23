@@ -1,0 +1,73 @@
+# System Configuration
+system:
+  name: "Intelligent Documents Q&A"
+  version: "1.0.0"
+  log_level: "INFO"
+
+# Qdrant Vector Store Configuration
+qdrant:
+  collection_name: "documents_qa"
+  vector_size: 384  # Matches all-MiniLM-L6-v2 output dimension
+  distance: "Cosine"
+  
+# OCR Configuration
+ocr:
+  use_angle_cls: true
+  use_space_char: true
+  lang: "vi"  # Vietnamese
+  det_model_dir: null  # Use default PaddleOCR models
+  rec_model_dir: null
+  cls_model_dir: null
+  
+# Text Splitting Configuration
+text_splitter:
+  chunk_size: 1000
+  chunk_overlap: 200
+  separators: ["\n\n", "\n", ".", "!", "?", ",", " ", ""]
+  
+# Embedding Configuration
+embedding:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  device: "cpu"  # Change to "cuda" if GPU available
+  batch_size: 32
+  
+# Retrieval Configuration
+retrieval:
+  top_k: 20
+  score_threshold: 0.5
+  
+# Reranking Configuration
+reranking:
+  model_name: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  top_n: 5
+  device: "cpu"  # Change to "cuda" if GPU available
+  
+# LLM Configuration
+llm:
+  default_provider: "gemini"
+  temperature: 0.7
+  max_tokens: 1024
+  
+  # Provider specific settings
+  providers:
+    gemini:
+      model: "gemini-pro"
+      
+    openai:
+      model: "gpt-3.5-turbo"
+      
+    local:
+      model: "microsoft/DialoGPT-medium"
+      endpoint_type: "vllm"  # Options: vllm, sglang, openai_compatible
+      
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+  workers: 1
+  
+# File Processing
+file_processing:
+  supported_formats: [".pdf", ".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp"]
+  max_file_size: 10485760  # 10MB in bytes
